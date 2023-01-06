@@ -1,1 +1,2 @@
-[Java+IAST引擎能力评价体系指标项_1672922152144.pdf](https://github.com/alipay/ant-application-security-testing-benchmark/files/10356978/Java%2BIAST._1672922152144.pdf)
+
+![Java IAST引擎能力评价体系](https://user-images.githubusercontent.com/121414736/210920226-e213fc2b-3a80-427d-b94e-8c9c994b9399.jpeg)
