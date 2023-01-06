@@ -27,4 +27,4 @@
 图4 传播方法转换为基本字符串操作示例
 
 # 已有成果
-目前Java IAST的引擎能力评价体系V1.0和Benchmark已经正式发布，即将发布Java SAST的引擎能力评价体系和Benchmark。
+目前[Java IAST引擎能力评价体系V1.0](https://github.com/alipay/ant-application-security-testing-benchmark/wiki/Java-IAST%E5%BC%95%E6%93%8E%E8%83%BD%E5%8A%9B%E8%AF%84%E4%BB%B7%E4%BD%93%E7%B3%BB)和Benchmark已经正式发布，即将发布Java SAST的引擎能力评价体系和Benchmark。
