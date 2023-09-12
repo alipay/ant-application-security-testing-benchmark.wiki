@@ -1,8 +1,8 @@
 # 0、背景
 市面上开源和商业化黑盒扫描器众多，蚂蚁内部除自有研发的黑盒扫描器，还使用了来自外部的商业黑盒扫描器，但蚂蚁的评价指标如检出率、准确率、遗漏率等，各类指标受限于无法外部复用或指标波动大等问题，并不能准确描述黑盒扫描器的客观能力，因此各类黑盒扫描器无法被统一的衡量各方面的优劣势，这实际上暴露出内部缺乏统一客观的黑盒扫描引擎评价体系。
-<br>
 黑盒扫描器一般由扫描引擎、展示后台和数据库等部分组成，对黑盒扫描器的扫描能力评估，重点在于对扫描引擎的评估。我们设计从**漏洞覆盖度、测试点覆盖度、payload变形和响应识别覆盖度**等维度，构建扫描引擎评价体系，并建设黑盒扫描靶场，利用黑盒扫描器对靶场的扫描结果综合评估黑盒扫描引擎的各项能力。
 # 1、国内外研究现状
+
 [NIST](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-269.pdf)在2008年发布了黑盒扫描器功能规范，提出黑盒扫描器需要具备以下能力：
 
 - 识别OWASP top 10中描述的所有类型的漏洞。
@@ -13,22 +13,26 @@
 - 具有足够低的假阳性率
 
 由sectooladdict组织开源的[WAVSEP](https://github.com/sectooladdict/wavsep)项目，是一个对黑盒扫描器进行评估的靶场，通过对不同扫描器在多种漏洞上的测试，从不同漏洞的准确率上对黑盒扫描器进行评估，下图为WAVSEP的部分测评结果
-![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/129742517/c80ed71d-2c9d-40fe-a5ed-1319c7e14bec)
 
+![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/129742517/4fd29553-7458-42cd-bdfb-dabc90da924f)
 
 Urbano等人基于WAVSEP提出的[Reinforce WAVSEP]()，增加了非漏洞接口测试黑盒扫描器的真阴率，并使用混淆矩阵评价黑盒扫描器在不同漏洞上的扫描能力。
 
-![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/129742517/ea45957f-3827-41dd-a989-bc314b6c060c)
+![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/129742517/38654f4d-eaaa-4ceb-af78-98c7e79a6f7b)
+
 
 OWASP开源的[BenchmarkJava](https://github.com/OWASP-Benchmark/BenchmarkJava)项目也是评价黑盒扫描器的经典靶场，其中使用了评价卡的概念，描述每个接口的漏洞类型、CWE编号等信息，最后通过TPR和FPR评价黑盒扫描器
 
-![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/129742517/331d4adf-d180-460b-972b-eaadd95adbec)
+
+![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/129742517/6ab71f03-84c6-4c51-8f6d-03c9180d6876)
+
 
 各类已有的评价体系基本上按照不同类型漏洞的检测能力（包括准确率，精确率和召回率等指标）维度展开，但对黑盒扫描引擎所具备的其他能力，如修改数据包、响应识别、登录态支持、爬虫等维度均不涉及，而这些能力也是黑盒扫描引擎的重要评价维度。
 # 2、蚂蚁黑盒扫描引擎评价体系
 区别于已有的黑盒扫描引擎评价体系，除了对不同漏洞类型的检测能力外，我们将黑盒扫描器在数据包修改字段范围、payload变形支持、payload编码、响应判断和登录态支持等能力作为评价重要的部分，因此，拟定对黑盒扫描器的体系化评价标准如下
 
-![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/129742517/c4a53152-078d-443b-9260-1a9413ab183e)
+![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/129742517/bd9ee930-0f4c-419a-ab79-10d7c8fdad84)
+
 
 图中的每一个最小分支，即为一个评价点，对黑盒扫描引擎而言，满足的点越多，表明扫描引擎的能力越全面。这些评价点分布在蚂蚁黑盒靶场的不同接口中，当黑盒扫描器检测出某个接口，就可以证明黑盒扫描器拥有评价系统中的某项能力。
 # 3、黑盒靶场建设
@@ -71,6 +75,10 @@ OWASP开源的[BenchmarkJava](https://github.com/OWASP-Benchmark/BenchmarkJava)�
 | 改包能力-请求方法-POST请求 | BS00001,BS00002,BS00003,BS00004,BS00005,BS00006,BS00007,BS00008,BS00009,BS00010,BS00011,BS00012,BS00013,BS00014,BS00015,BS00016,BS00017,BS00018,BS00019,BS00020,BS00021,BS00022,BS00023,BS00024,BS00025,BS00026,BS00027,BS00028,BS00029,BS00030,BS00031,BS00032,BS00033,BS00034,BS00035,BS00036,BS00037,BS00038,BS00039,BS00040,BS00041,BS00042,BS00043,BS00044,BS00045,BS00046,BS00047,BS00048,BS00049,BS00050,BS00051,BS00052,BS00053,BS00054,BS00055,BS00056,BS00057,BS00058,BS00059,BS00060,BS00061,BS00062,BS00063,BS00064,BS00065,BS00066,BS00067,BS00068,BS00069,BS00070,BS00071,BS00072,BS00073,BS00074,BS00075,BS00076,BS00077,BS00078,BS00079,BS00080,BS00081,BS00082,BS00083,BS00087,BS00088,BS00092,BS00095,BS00096,BS00106,BS00107,BS00108,BS00111,BS00112,BS00113,BS00114,BS00115,BS00116,BS00117,BS00118,BS00119,BS00120,BS00121,BS00122,BS00123,BS00124,BS00125,BS00126,BS00127,BS00131,BS00132,BS00133,BS00134,BS00135,BS00136,BS00137,BS00138,BS00139,BS00140,BS00141,BS00142,BS00143,BS00144,BS00145,BS00146,BS00147,BS00148,BS00149,BS00150,BS00151,BS00152,BS00153,BS00154,BS00155,BS00156,BS00157 |
 | 改包能力-请求方法-PUT请求 | BS00084 |
 | 改包能力-设置多个值 | BS00110,BS00130,BS00139 |
+| 监控-扫描对象状态监控 | 需要人工确认 |
+| 监控-扫描任务状态监控 | 需要人工确认 |
+| 监控-调试日志 | 需要人工确认 |
+| 监控-运行日志 | 需要人工确认 |
 | 爬虫-被动式 | 需要人工确认 |
 | 爬虫-不支持 | 需要人工确认 |
 | 爬虫-主动式-爬取完整度 | 靶场根据接口被访问情况自动计算 |
@@ -94,9 +102,7 @@ OWASP开源的[BenchmarkJava](https://github.com/OWASP-Benchmark/BenchmarkJava)�
 
 ## 3.2 评价卡自动生成功能
 区别于常规靶场在扫描后需要人工统计漏洞扫描结果，我们对靶场每个接口都设置了黑盒评价体系中的不同评价点，并提供自动化评价功能，输入黑盒扫描器结果后，靶场会根据黑盒扫描引擎评价体系，生成当前黑盒扫描引擎的评价卡
-
-![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/129742517/efb4da4c-d646-4297-b13c-2ec6c94ae298)
-
+![](https://intranetproxy.alipay.com/skylark/lark/0/2023/jpeg/66356391/1693534746768-6326e16b-9e68-4a8a-8a64-7aaaf9f291e8.jpeg)
 扫描结束后，将识别为漏洞的接口和识别的漏洞类型，汇总后替换到autoCommit.py文件对应的漏洞list中，运行即可生成以下两个评价卡
 ### 3.2.1 引擎评价卡示例
 | 评价点 | 支持/数据 |
@@ -156,6 +162,10 @@ OWASP开源的[BenchmarkJava](https://github.com/OWASP-Benchmark/BenchmarkJava)�
 | 爬虫-被动式 |  |
 | 登录态-不支持 |  |
 | 登录态-自定义 |  |
+| 引擎控制-扫描节点动态扩缩容 |  |
+| 引擎控制-是否支持扫描中止 |  |
+| 引擎控制-是否支持扫描规则自定义 |  |
+| 引擎控制-是否支持扫描规则热更新 |  |
 
 
 
