@@ -16,7 +16,7 @@
 
 ![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/129742517/4fd29553-7458-42cd-bdfb-dabc90da924f)
 
-Urbano等人基于WAVSEP提出的[Reinforce WAVSEP]()，增加了非漏洞接口测试黑盒扫描器的真阴率，并使用混淆矩阵评价黑盒扫描器在不同漏洞上的扫描能力。
+Urbano等人基于WAVSEP提出的[Reinforce WAVSEP](https://github.com/luigiurbano/Reinforced-Wavsep)，增加了非漏洞接口测试黑盒扫描器的真阴率，并使用混淆矩阵评价黑盒扫描器在不同漏洞上的扫描能力。
 
 ![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/129742517/38654f4d-eaaa-4ceb-af78-98c7e79a6f7b)
 
