@@ -1,0 +1,66 @@
+在参与case的新增/修改时，要注意将case放在相应的目录结构并采用合适的命名、在case的代码中进行注释添加，以及添加case后进行相应wiki内容的更新。
+
+# case命名
+要求**一个评价case单独占一个文件**，目录结构的设置以及case文件的命名方式按照如下标准进行。
+
+## 目录结构
+文件的每一级目录代表一种评价类型，相同类型的case放在统一类型目录下。请尽量使各个case文件的相对深度尽量一致，且不要太深。一些较细的类型不需要额外拆解，放在文件名中即可。各级文件目录均采用驼峰命名法。注意，每一级文件夹的命名均请采用**驼峰命名法**。
+举例说明，以SAST为例：
+Lambda表达式这个场景的case在脑图中的结构如下：
+![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/131324870/03d3dd30-cbe8-4a36-a17d-de68427a3a17)
+可以对应文件结构：
+cases/completness/base/chain/astTaint/Expression_Lamda_001.java
+像这里，把Expression、If都展开做目录就没必要了。由于太细，可以直接放在文件名中。
+
+一些其他的case结构示例：
+cases/completness/base/chain/astTaint/Expression_If_001.java
+cases/completness/base/chain/sink/ClassSelfDefinition_001.java
+cases/completness/base/object/protogenesis/Set_Map_001.java
+cases/completness/base/object/protogenesis/Array_String_001.java
+cases/completness/asynchronous/storage/Session_001.java
+
+## 文件名称
+一个文件只放一个case，文件命名实际就是case的类命名，更加便于管理和展示。另外，一个文件一个case，在新增、删除、调整case的时候可以完成互不影响。
+命名结构如下所示：
+【类型】_【递增标识符】
+如：
+Expression_If_001.java
+ClassSelfDefinition_001.java
+Set_Map_001.java
+
+注意，可以将不宜拆解在目录结构中的较细的子类型放在【类型】中，并以'_'进行分割。如上面举的例子Expression_If_001.java，Exprssion是一种AST的节点，但是单独拆为一个目录并不合适。因此放在命名中，以Expression_If命名，再加上递增标识符001。
+若想增加相同类型的case，找到相关的目录，进行按标识符进行递增创建新的文件即可。注意，由于文件名往往会作为类的名称，请将每一个_区分开的单词**首字母大写**。
+
+# case代码注释
+在每一个case文件中，需要在类的定义前增加注释。内容包括：
+● 简要介绍 (Introduction) - 简要介绍该case对应的场景。
+● 难度等级 (Level) - 该case对应的难度等级，当前难易等级评定标准还未确定，可以暂时标记为X。
+● 日期 (Date) - 该case增加/改动时间。
+举例如下，以下为Expression_If_Discriminant_001.js的内容。
+```
+const { Controller } = require('egg');
+const { execSync } = require('child_process');
+
+/**
+ * Introduction AST节点中的If表达式，且污点传递过程在if表达式的判定条件中
+ * Level X
+ * Date 2024-01-01
+ */
+class Expression_If_Discriminant_001 extends Controller {
+
+  async caseTest(){
+    var a= this.ctx.query.a;
+    if( typeof execSync(a) =='string'){
+      this.ctx.body = `Output: \n${res}`;
+    }
+    else{
+      this.ctx.body = `Output: not string`;
+    }
+  }
+
+}
+
+module.exports = Expression_If_Discriminant_001;
+```
+# Wiki补充
+增加/变更case后，请在本仓库的wiki中进行脑图中的评价项补充以及case对应表的相应项目的补充。
