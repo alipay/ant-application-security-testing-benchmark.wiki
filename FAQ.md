@@ -37,3 +37,7 @@
 一般的问题，可以直接在github上提issue；如有case希望贡献，可以在github上提交merge request，社区的maintainers会定期进行响应。当然，您也可以直接进群咨询和交流。
 详见[参与贡献](https://github.com/alipay/ant-application-security-testing-benchmark/wiki/%E5%8F%82%E4%B8%8E%E8%B4%A1%E7%8C%AE)
  <br>
+
+11、如何保障评价体系项目的公允性？<br>
+考虑到xAST评价体系作为技术标准的特殊性，任何涉及评价项和代码的修改都不允许单个用户的独立操作，都需要提交merge request后，由项目maintainers投票确认后才能合并进项目。
+<br>
