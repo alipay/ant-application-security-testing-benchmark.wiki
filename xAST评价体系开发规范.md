@@ -45,6 +45,7 @@ Set_Map_001.java<br />
 - compose，评价项计算逻辑，当逻辑计算为true时，代表评价项可达成， 可以使用 与&&  或||  非!  合并()四种逻辑
 - bind_url，当前这个case对应的完整url
 - assession information start/end，对应关系注释标识，必须填写，以便工具读出当前case和评价项对应关系
+
 举例如下，以下为Expression_If_Discriminant_001.js的内容。<br />
 ```
 const { Controller } = require('egg');
@@ -58,7 +59,7 @@ const { execSync } = require('child_process');
 // assession information start
 // real vulnerability = true
 // assession project = 完整度->基础跟踪能力->污点链路完整度->特殊链路跟踪能力->三方包方法跟踪
-// compose = Expression_If_001.java && (Expression_If_002.java && !Expression_If_003.java)
+// compose = Expression_If_Discriminant_001.js && (Expression_If_Discriminant_002.js && !Expression_If_Discriminant_003.js)
 // bind_url = /a/b/c/
 // assession information end
 class Expression_If_Discriminant_001 extends Controller {
