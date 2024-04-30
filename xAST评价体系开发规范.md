@@ -36,7 +36,7 @@ Set_Map_001.java<br />
 `对case本身的描述`
 - 简要介绍 (Introduction) - 简要介绍该case对应的场景。<br />
 - 难度等级 (Level) - 该case对应的难度等级，当前难易等级评定标准还未确定，可以暂时标记为X。<br />
-- 日期 (Date) - 该case增加/改动时间。<br /><br />
+- 日期 (Date) - 该case增加/改动时间。<br />
 
 `对case和评价项对应关系的描述`
 - 使用单行注释
