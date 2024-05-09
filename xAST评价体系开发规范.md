@@ -1,6 +1,12 @@
-在参与case的新增/修改时，要注意将case放在相应的目录结构并采用合适的命名、在case的代码中进行注释添加，以及添加case后进行相应wiki内容的更新。
 
-# case命名
+xAST评价体系的开发包括2部分，一是评价项，二是评价项对应的Benchmark代码。
+
+# 评价项的开发
+[评价项](https://github.com/alipay/ant-application-security-testing-benchmark/tree/main/doc)通常按[应用安全产品类型+语言+引擎/规则]进行命名。评价项一般是树状结构，按不同评价维度进行分类，需要先确定评价项所处的位置。
+
+# Benchmark代码
+在参与Benchmark case的新增/修改时，要注意将case放在相应的目录结构并采用合适的命名、在case的代码中进行注释添加，以及添加case后进行相应wiki内容的更新。
+
 要求**一个评价case单独占一个文件**，目录结构的设置以及case文件的命名方式按照如下标准进行。<br />
 若一个评价case无法单独占一个文件，可新建一个单独的规范附在wiki中说明，为共建时的case命名提供指引。
 
@@ -87,8 +93,3 @@ class Expression_If_Discriminant_001_T extends Controller {
 
 module.exports = Expression_If_Discriminant_001;
 ```
-
-
-
-# Wiki补充
-增加/变更case后，请在本仓库的wiki中进行脑图中的评价项补充以及case对应表的相应项目的补充。
