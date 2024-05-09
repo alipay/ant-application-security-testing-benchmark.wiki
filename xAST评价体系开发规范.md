@@ -27,13 +27,15 @@ cases/completness/asynchronous/storage/Session_001.java<br />
 目录的第二级为评价目标，即评价产品的引擎能力还是产品的检测规则丰富度，用engine/rule表示。<br />
 一个文件只放一个case，文件命名实际就是case的类命名，更加便于管理和展示。另外，一个文件一个case，在新增、删除、调整case的时候可以完成互不影响。<br />
 命名结构如下所示：<br />
-【类型】_【递增标识符】<br />
+【类型】_【递增标识符】_【预期是否被检出，即是真case还是假case，用T/F标识】<br />
 如：<br />
-Expression_If_001.java<br />
-ClassSelfDefinition_001.java<br />
-Set_Map_001.java<br />
+Expression_If_001_T.java<br />
+ClassSelfDefinition_001_T.java<br />
+Set_Map_001_T.java<br />
+ObjectProperty_002_F.java<br />
 
-注意，可以将不宜拆解在目录结构中的较细的子类型放在【类型】中，并以'_'进行分割。如上面举的例子Expression_If_001.java，Exprssion是一种AST的节点，但是单独拆为一个目录并不合适。因此放在命名中，以Expression_If命名，再加上递增标识符001。<br />
+
+注意，可以将不宜拆解在目录结构中的较细的子类型放在【类型】中，并以'_'进行分割。如上面举的例子Expression_If_001_T.java，Exprssion是一种AST的节点，但是单独拆为一个目录并不合适。因此放在命名中，以Expression_If命名，再加上递增标识符001，在标明是否预期被检出。<br />
 若想增加相同类型的case，找到相关的目录，进行按标识符进行递增创建新的文件即可。注意，由于文件名往往会作为类的名称，请将每一个_区分开的单词**首字母大写**。<br />
 
 # case代码注释
@@ -45,7 +47,7 @@ Set_Map_001.java<br />
 
 `对case和评价项对应关系的描述`
 - 使用单行注释
-- real vulnerability，当前case是真漏洞，还是假漏洞
+- real vulnerability，当前case是真漏洞，还是假漏洞，要和文件名中的标识一致
 - assession project，写出完整评价项链路
 - compose，评价项计算逻辑，当逻辑计算为true时，代表评价项可达成， 可以使用 与&&  或||  非!  合并()四种逻辑
 - bind_url，当前这个case对应的完整url
