@@ -66,12 +66,13 @@ const { execSync } = require('child_process');
 // assession information start
 // real vulnerability = true
 // assession project = 完整度->基础跟踪能力->污点链路完整度->特殊链路跟踪能力->三方包方法跟踪
-// compose = Expression_If_Discriminant_001.js && (Expression_If_Discriminant_002.js && !Expression_If_Discriminant_003.js)
+// compose = Expression_If_Discriminant_001_T.js && (Expression_If_Discriminant_002_T.js && !Expression_If_Discriminant_003_F.js)
 // bind_url = /a/b/c/
 // assession information end
 
-class Expression_If_Discriminant_001 extends Controller {
-
+@RequestMapping("completeness/base/chain/astTaint")
+class Expression_If_Discriminant_001_T extends Controller {
+  @GetMapping("Expression_If_Discriminant_001_T")
   async caseTest(){
     var a= this.ctx.query.a;
     if( typeof execSync(a) =='string'){
