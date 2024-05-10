@@ -7,4 +7,4 @@
 
 4. [DAST引擎评价体系](https://github.com/alipay/ant-application-security-testing-benchmark/wiki/DAST%E5%BC%95%E6%93%8E%E8%AF%84%E4%BB%B7%E4%BD%93%E7%B3%BB)
 
-5. [java-SAST引擎评价体系(附case对照表)](https://github.com/alipay/ant-application-security-testing-benchmark/wiki/java-SAST%E5%BC%95%E6%93%8E%E8%AF%84%E4%BB%B7%E4%BD%93%E7%B3%BB(%E9%99%84case%E5%AF%B9%E7%85%A7%E8%A1%A8))
+5. [java-SAST引擎评价体系](https://github.com/alipay/ant-application-security-testing-benchmark/blob/main/doc/sast-java-engine-evaluation.md))
