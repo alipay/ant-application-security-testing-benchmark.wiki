@@ -18,15 +18,15 @@ xAST评价体系的开发包括2部分，一是评价项，二是评价项对应
 Lambda表达式这个场景的case在脑图中的结构如下：<br />
 ![image](https://github.com/alipay/ant-application-security-testing-benchmark/assets/131324870/03d3dd30-cbe8-4a36-a17d-de68427a3a17)
 可以对应文件结构：<br />
-cases/completness/base/chain/astTaint/Expression_Lamda_001_T.java<br />
+cases/completeness/base/chain/astTaint/Expression_Lamda_001_T.java<br />
 像这里，把Expression、If都展开做目录就没必要了。由于太细，可以直接放在文件名中。<br />
 
 一些其他的case结构示例：<br />
-cases/completness/base/chain/astTaint/Expression_If_001_T.java<br />
-cases/completness/base/chain/sink/ClassSelfDefinition_001_T.java<br />
-cases/completness/base/object/protogenesis/Set_Map_001_T.java<br />
-cases/completness/base/object/protogenesis/Array_String_001_T.java<br />
-cases/completness/asynchronous/storage/Session_001_T.java<br />
+cases/completeness/base/chain/astTaint/Expression_If_001_T.java<br />
+cases/completeness/base/chain/sink/ClassSelfDefinition_001_T.java<br />
+cases/completeness/base/object/protogenesis/Set_Map_001_T.java<br />
+cases/completeness/base/object/protogenesis/Array_String_001_T.java<br />
+cases/completeness/asynchronous/storage/Session_001_T.java<br />
 
 ## 文件名称
 目录的第一级为产品+语言，如iast-java、sast-node等。<br />
