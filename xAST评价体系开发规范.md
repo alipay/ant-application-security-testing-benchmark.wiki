@@ -60,7 +60,7 @@ ObjectProperty_002_F.java<br />
 - assession information start/end，对应关系注释标识，必须填写，以便工具读出当前case和评价项对应关系
 
 `case的函数名`
-由于一个case对应一个文件，由文件名以及相应的类名确定，因此新增case的函数名可统一为testcase()。
+- 由于一个case对应一个文件，由文件名以及相应的类名确定，因此新增case的函数名可统一为testcase()。
 
 举例如下，以下为Expression_If_Discriminant_001.js的内容。<br />
 ```
