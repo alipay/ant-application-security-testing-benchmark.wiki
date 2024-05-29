@@ -44,7 +44,7 @@ ObjectProperty_002_F.java<br />
 注意，可以将不宜拆解在目录结构中的较细的子类型放在【类型】中，并以'_'进行分割。如上面举的例子Expression_If_001_T.java，Exprssion是一种AST的节点，但是单独拆为一个目录并不合适。因此放在命名中，以Expression_If命名，再加上递增标识符001，再标明是否预期被检出。<br />
 若想增加相同类型的case，找到相关的目录，进行按标识符进行递增创建新的文件即可。注意，由于文件名往往会作为类的名称，请将每一个_区分开的单词**首字母大写**。<br />
 
-# case代码注释
+# case代码规范
 在每一个case文件中，需要在类的定义前增加注释。内容包括两部分：<br />
 `对case本身的描述`
 - 简要介绍 (Introduction) - 简要介绍该case对应的场景。<br />
@@ -58,6 +58,9 @@ ObjectProperty_002_F.java<br />
 - compose，评价项计算逻辑，当逻辑计算为true时，代表评价项可达成， 可以使用 与&&  或||  非!  合并()四种逻辑
 - bind_url，当前这个case对应的完整url
 - assession information start/end，对应关系注释标识，必须填写，以便工具读出当前case和评价项对应关系
+
+`case的函数名`
+由于一个case对应一个文件，由文件名以及相应的类名确定，因此新增case的函数名可统一为testcase()。
 
 举例如下，以下为Expression_If_Discriminant_001.js的内容。<br />
 ```
@@ -79,7 +82,7 @@ const { execSync } = require('child_process');
 @RequestMapping("completeness/base/chain/astTaint")
 class Expression_If_Discriminant_001_T extends Controller {
   @GetMapping("Expression_If_Discriminant_001_T")
-  async caseTest(){
+  async testcase(){
     var a= this.ctx.query.a;
     if( typeof execSync(a) =='string'){
       this.ctx.body = `Output: \n${res}`;
