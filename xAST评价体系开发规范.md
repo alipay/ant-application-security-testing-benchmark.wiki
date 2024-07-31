@@ -54,7 +54,7 @@ ObjectProperty_002_F.java<br />
 `对case和评价项对应关系的描述`
 - 使用单行注释
 - real vulnerability，当前case是真漏洞，还是假漏洞，要和文件名中的标识一致
-- assession project，写出完整评价项链路
+- assession project，写出完整评价项链路，注意，如果当前出现在相同compose中的所有case的assession project需要保持一致，代表共同评价了这一个评价项
 - compose，评价项计算逻辑，当逻辑计算为true时，代表评价项可达成， 可以使用 与&&  或||  非!  合并()四种逻辑
 - bind_url，当前这个case对应的完整url
 - assession information start/end，对应关系注释标识，必须填写，以便工具读出当前case和评价项对应关系
@@ -63,6 +63,7 @@ ObjectProperty_002_F.java<br />
 - 由于一个case对应一个文件，由文件名以及相应的类名确定，因此新增case的函数名可统一为testcase()。
 
 举例如下，以下为Expression_If_Discriminant_001.js的内容。<br />
+这里compose中有三个case，那么这三个case的assession project必须一致，即这三个case共同评价了三方包方法跟踪这个评价项<br />
 ```
 const { Controller } = require('egg');
 const { execSync } = require('child_process');
