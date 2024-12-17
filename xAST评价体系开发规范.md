@@ -73,12 +73,12 @@ const { execSync } = require('child_process');
  * Level X
  * Date 2024-01-01
  */
-// assession information start
+// evaluation information start
 // real vulnerability = true
-// assession project = 完整度->基础跟踪能力->污点链路完整度->特殊链路跟踪能力->三方包方法跟踪
+// evaluation item  = 完整度->基础跟踪能力->污点链路完整度->特殊链路跟踪能力->三方包方法跟踪
 // compose = Expression_If_Discriminant_001_T.js && (Expression_If_Discriminant_002_T.js && !Expression_If_Discriminant_003_F.js)
 // bind_url = /a/b/c/
-// assession information end
+// evaluation information end
 
 @RequestMapping("completeness/base/chain/astTaint")
 class Expression_If_Discriminant_001_T extends Controller {
@@ -96,4 +96,23 @@ class Expression_If_Discriminant_001_T extends Controller {
 }
 
 module.exports = Expression_If_Discriminant_001;
+```
+# config.json文件配置
+若想使用XAST自带的评价报告生成tool，需要按规范填写config.json，在每个评价项文件夹内都会有一个config.json文件，表示当前文件夹下的评价项和case的对应关系，以及该评价项的**成熟度分级**（这也是我们的一个重点工作，针对语言特性进行了成熟度分级，可以客观定位SAST工具所处等级，预计于2024年底发布）。
+<br />config.json格式示例如下：
+```
+{
+  "return_value_passing": [ // 此处为该评价项所处大类，通常为文件夹名称
+    {
+      "evaluation item": "完整度->链路跟踪完整度->函数调用->返回值传递->普通", // 此处为该评价项
+      "compose": "return_value_passing_001_T.java && !return_value_passing_002_F.java", // 此处为该评价项达成需要满足的case检出情况
+      "level": "2" // 此处为该评价项的成熟度分级
+    },
+    { // 如果有多个，罗列在下面即可
+      "evaluation item": "完整度->链路跟踪完整度->函数调用->返回值传递->xxxxx", 
+      "compose": "xxxxxx",
+      "level": "2"
+    }
+  ]
+}
 ```
